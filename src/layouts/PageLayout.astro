@@ -14,70 +14,16 @@ type Props = {
 };
 
 const { title, description, image, type = "website" } = Astro.props;
-
-const options: ISourceOptions = {
-  background: {
-    color: "transparent",
-  },
-  fullScreen: {
-    zIndex: -1,
-  },
-  particles: {
-    number: {
-      value: 80,
-      density: {
-        enable: true,
-        area: 800,
-      },
-    },
-    color: {
-      value: ["#FF6B35", "#F7931E", "#FDC830"],
-    },
-    shape: {
-      type: "circle",
-    },
-    opacity: {
-      value: 0.6,
-      random: true,
-      animation: {
-        enable: true,
-        speed: 0.5,
-        minimumValue: 0.3,
-        sync: false,
-      },
-    },
-    size: {
-      value: 3,
-      random: true,
-      animation: {
-        enable: true,
-        speed: 1,
-        minimumValue: 1,
-      },
-    },
-    move: {
-      enable: true,
-      speed: 0.3,
-      direction: "top",
-      random: false,
-      straight: false,
-      outModes: {
-        default: "out",
-      },
-    },
-  },
-};
 ---
 
 <script>
-  import { type Container, type Engine, tsParticles } from "tsparticles-engine";
   import { loadFull } from "tsparticles";
 
-  window.particlesInit = async function (engine: Engine) {
+  window.particlesInit = async function (engine: any) {
     await loadFull(engine);
   };
 
-  window.particlesLoaded = function (container: Container) {
+  window.particlesLoaded = function (_container: any) {
     console.log("particlesLoaded callback");
   };
 </script>
