@@ -1,0 +1,105 @@
+---
+import Head from "@components/Head.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import BackToTop from "@components/BackToTop.astro";
+import Particles from "astro-particles";
+import type { ISourceOptions } from "tsparticles-engine";
+
+type Props = {
+  title: string;
+  description: string;
+  image?: string;
+  type?: string;
+};
+
+const { title, description, image, type = "website" } = Astro.props;
+
+const options: ISourceOptions = {
+  background: {
+    color: "transparent",
+  },
+  fullScreen: {
+    zIndex: -1,
+  },
+  particles: {
+    number: {
+      value: 80,
+      density: {
+        enable: true,
+        area: 800,
+      },
+    },
+    color: {
+      value: ["#FF6B35", "#F7931E", "#FDC830"],
+    },
+    shape: {
+      type: "circle",
+    },
+    opacity: {
+      value: 0.6,
+      random: true,
+      animation: {
+        enable: true,
+        speed: 0.5,
+        minimumValue: 0.3,
+        sync: false,
+      },
+    },
+    size: {
+      value: 3,
+      random: true,
+      animation: {
+        enable: true,
+        speed: 1,
+        minimumValue: 1,
+      },
+    },
+    move: {
+      enable: true,
+      speed: 0.3,
+      direction: "top",
+      random: false,
+      straight: false,
+      outModes: {
+        default: "out",
+      },
+    },
+  },
+};
+---
+
+<script>
+  import { type Container, type Engine, tsParticles } from "tsparticles-engine";
+  import { loadFull } from "tsparticles";
+
+  window.particlesInit = async function (engine: Engine) {
+    await loadFull(engine);
+  };
+
+  window.particlesLoaded = function (container: Container) {
+    console.log("particlesLoaded callback");
+  };
+</script>
+
+<html lang="en">
+  <head>
+    <Head 
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+    />
+  </head>
+  <body>
+    <div class="absolute inset-0 -z-10 pointer-events-none">
+      <Particles id="tsparticles" init="particlesInit" />
+    </div>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <BackToTop />
+    <Footer />
+  </body>
+</html>

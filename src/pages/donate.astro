@@ -1,0 +1,98 @@
+---
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Link from "@components/Link.astro";
+import { DONATE } from "@consts";
+---
+
+<PageLayout title={DONATE.TITLE} description={DONATE.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate text-center">
+        <h1 class="text-4xl font-bold text-luminary-orange dark:text-luminary-gold mb-4">
+          Support Our Mission
+        </h1>
+        <p class="text-xl max-w-2xl mx-auto">
+          Your donation helps us light up Plainfield and support local families in need.
+        </p>
+      </div>
+
+      <article class="space-y-8 max-w-3xl mx-auto">
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Why Donate?</h2>
+          <p>
+            The Plainfield Luminary Program is a 501(c)3 nonprofit organization. 100% of your donation goes directly to supporting local families facing financial hardship. Your contribution helps provide:
+          </p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li>Holiday meals and groceries for families in need</li>
+            <li>Winter clothing and heating assistance</li>
+            <li>School supplies and educational support</li>
+            <li>Medical expenses and emergency relief</li>
+            <li>Luminaries and supplies for community displays</li>
+          </ul>
+        </section>
+
+        <section class="animate space-y-6 bg-luminary-cream dark:bg-luminary-orange/10 p-8 rounded-lg">
+          <h2 class="text-2xl font-semibold text-center">Make a Donation</h2>
+          <p class="text-center">
+            Donations can be made via check, PayPal, or Venmo.
+          </p>
+          
+          <div class="space-y-4">
+            <div class="p-4 bg-white dark:bg-zinc-800 rounded-lg">
+              <h3 class="font-semibold mb-2">Mail a Check</h3>
+              <p class="text-sm">
+                Make checks payable to:<br />
+                <strong>Plainfield Luminary Program</strong><br />
+                [Address Line 1]<br />
+                [City, State ZIP]
+              </p>
+            </div>
+
+            <div class="p-4 bg-white dark:bg-zinc-800 rounded-lg">
+              <h3 class="font-semibold mb-2">PayPal</h3>
+              <p class="text-sm">
+                Send to: <strong>donations@plainfieldluminary.org</strong>
+              </p>
+              <Link href="https://paypal.com" external class="text-luminary-orange dark:text-luminary-gold">
+                Donate via PayPal →
+              </Link>
+            </div>
+
+            <div class="p-4 bg-white dark:bg-zinc-800 rounded-lg">
+              <h3 class="font-semibold mb-2">Venmo</h3>
+              <p class="text-sm">
+                Username: <strong>@PlainfielLuminary</strong>
+              </p>
+            </div>
+          </div>
+
+          <p class="text-sm text-center opacity-75">
+            All donations are tax-deductible. You will receive a receipt for your records.
+          </p>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Other Ways to Help</h2>
+          <p>
+            Beyond financial donations, you can support PLP by:
+          </p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li>Volunteering at our events</li>
+            <li>Displaying luminaries in your neighborhood</li>
+            <li>Spreading awareness about our mission</li>
+            <li>Donating supplies for luminary displays</li>
+            <li>Sponsoring a specific family or cause</li>
+          </ul>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Questions?</h2>
+          <p>
+            If you have questions about donating or would like to discuss corporate sponsorship opportunities, please <Link href="/contact">contact us</Link>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </Container>
+</PageLayout>

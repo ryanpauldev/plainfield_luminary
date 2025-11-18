@@ -1,0 +1,81 @@
+---
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import { ABOUT } from "@consts";
+---
+
+<PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate">
+        <h1 class="text-4xl font-bold text-luminary-orange dark:text-luminary-gold">
+          About PLP
+        </h1>
+      </div>
+
+      <article class="space-y-8">
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Our Story</h2>
+          <p>
+            The Plainfield Luminary Program (PLP) began with a simple yet powerful idea: to bring our community together through the warm glow of holiday luminaries. What started as a neighborhood tradition has grown into a city-wide celebration that lights up our streets and unites our hearts.
+          </p>
+          <p>
+            As a registered 501(c)3 nonprofit organization, we've expanded our mission beyond creating beautiful displays. We now channel the generosity of our community to support local families and individuals facing financial hardship, ensuring that everyone in Plainfield can experience the warmth of the holiday season.
+          </p>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Our Mission</h2>
+          <p>
+            The Plainfield Luminary Program exists to:
+          </p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li>Promote the tradition of holiday luminaries throughout Plainfield</li>
+            <li>Create a unified, festive atmosphere that brings neighbors together</li>
+            <li>Raise funds to support local people in need</li>
+            <li>Foster community spirit and connection during the holiday season</li>
+            <li>Provide assistance to families facing financial challenges</li>
+          </ul>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">How It Works</h2>
+          <p>
+            Each year, we encourage Plainfield residents to display luminaries along their streets, walkways, and properties. Through fundraising events, donations, and community support, we raise money that goes directly to helping local families with essential needs such as:
+          </p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li>Holiday meals and groceries</li>
+            <li>Winter clothing and heating assistance</li>
+            <li>School supplies and educational support</li>
+            <li>Medical expenses and emergency relief</li>
+            <li>Other critical needs identified by local social services</li>
+          </ul>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">501(c)3 Status</h2>
+          <p>
+            The Plainfield Luminary Program is a registered 501(c)3 nonprofit organization. All donations are tax-deductible to the extent allowed by law. We maintain full transparency in our operations and make our financial reports available to the public.
+          </p>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Get Involved</h2>
+          <p>
+            There are many ways to support the Plainfield Luminary Program:
+          </p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li>Display luminaries at your home or business</li>
+            <li>Make a tax-deductible donation</li>
+            <li>Volunteer at our events</li>
+            <li>Spread the word in your neighborhood</li>
+            <li>Sponsor a family in need</li>
+          </ul>
+          <p>
+            Together, we can light up Plainfield and make a real difference in the lives of our neighbors.
+          </p>
+        </section>
+      </article>
+    </div>
+  </Container>
+</PageLayout>

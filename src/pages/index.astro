@@ -1,0 +1,142 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import { SITE, HOME } from "@consts";
+
+const blog = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+
+const events = (await getCollection("events"))
+  .filter((event) => !event.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_EVENTS_ON_HOMEPAGE);
+
+const stories = (await getCollection("stories"))
+  .filter((story) => !story.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_STORIES_ON_HOMEPAGE);
+---
+
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <div class="space-y-16">
+      <!-- Hero Section -->
+      <section class="text-center space-y-6">
+        <h1 class="animate text-4xl md:text-6xl font-bold text-luminary-orange dark:text-luminary-gold">
+          Light & Unite Plainfield
+        </h1>
+        <p class="animate text-xl md:text-2xl max-w-3xl mx-auto">
+          The Plainfield Luminary Program brings our community together through the beautiful tradition of holiday luminaries, while raising funds to support local people in need.
+        </p>
+        <div class="animate flex gap-4 justify-center flex-wrap">
+          <Link
+            href="/donate"
+            class="px-6 py-3 bg-luminary-orange dark:bg-luminary-gold text-white dark:text-black font-semibold rounded-lg hover:bg-luminary-gold dark:hover:bg-luminary-yellow transition-colors no-underline"
+          >
+            Donate Now
+          </Link>
+          <Link
+            href="/about"
+            class="px-6 py-3 border-2 border-luminary-orange dark:border-luminary-gold text-luminary-orange dark:text-luminary-gold font-semibold rounded-lg hover:bg-luminary-cream dark:hover:bg-luminary-orange/10 transition-colors no-underline"
+          >
+            Learn More
+          </Link>
+        </div>
+      </section>
+
+      <!-- Mission Statement -->
+      <section class="animate">
+        <article class="space-y-4 text-center max-w-3xl mx-auto">
+          <h2 class="text-2xl font-semibold">Our Mission</h2>
+          <p>
+            We promote the use of holiday luminaries to create a warm, unified atmosphere throughout Plainfield. As a registered 501(c)3 organization, we channel funds raised through our programs to support local families and individuals facing hardship.
+          </p>
+        </article>
+      </section>
+
+      <!-- Upcoming Events -->
+      {events.length > 0 && (
+        <section class="animate space-y-6">
+          <div class="flex flex-wrap gap-y-2 items-center justify-between">
+            <h2 class="text-2xl font-semibold text-black dark:text-white">
+              Upcoming Events
+            </h2>
+            <Link underline={false} href="/events">See all events</Link>
+          </div>
+          <ul class="flex flex-col gap-4">
+            {events.map((event) => (
+              <li>
+                <ArrowCard entry={event} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- Impact Stories -->
+      {stories.length > 0 && (
+        <section class="animate space-y-6">
+          <div class="flex flex-wrap gap-y-2 items-center justify-between">
+            <h2 class="text-2xl font-semibold text-black dark:text-white">
+              Impact Stories
+            </h2>
+            <Link underline={false} href="/stories">See all stories</Link>
+          </div>
+          <ul class="flex flex-col gap-4">
+            {stories.map((story) => (
+              <li>
+                <ArrowCard entry={story} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- Latest Blog Posts -->
+      {blog.length > 0 && (
+        <section class="animate space-y-6">
+          <div class="flex flex-wrap gap-y-2 items-center justify-between">
+            <h2 class="text-2xl font-semibold text-black dark:text-white">
+              Latest News
+            </h2>
+            <Link underline={false} href="/blog">See all posts</Link>
+          </div>
+          <ul class="flex flex-col gap-4">
+            {blog.map((post) => (
+              <li>
+                <ArrowCard entry={post} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- Call to Action -->
+      <section class="animate text-center space-y-6 py-12">
+        <h2 class="text-3xl font-semibold">Get Involved</h2>
+        <p class="text-lg max-w-2xl mx-auto">
+          Join us in spreading light and hope throughout Plainfield. Whether through donations, volunteering, or simply displaying luminaries, every contribution makes a difference.
+        </p>
+        <div class="flex gap-4 justify-center flex-wrap">
+          <Link
+            href="/donate"
+            class="px-6 py-3 bg-luminary-orange dark:bg-luminary-gold text-white dark:text-black font-semibold rounded-lg hover:bg-luminary-gold dark:hover:bg-luminary-yellow transition-colors no-underline"
+          >
+            Make a Donation
+          </Link>
+          <Link
+            href="/contact"
+            class="px-6 py-3 border-2 border-luminary-orange dark:border-luminary-gold text-luminary-orange dark:text-luminary-gold font-semibold rounded-lg hover:bg-luminary-cream dark:hover:bg-luminary-orange/10 transition-colors no-underline"
+          >
+            Contact Us
+          </Link>
+        </div>
+      </section>
+    </div>
+  </Container>
+</PageLayout>

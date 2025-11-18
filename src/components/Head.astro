@@ -1,0 +1,334 @@
+---
+import "../styles/global.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/lora/400.css";
+import "@fontsource/lora/600.css";
+
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2";
+import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2";
+import lora400 from "@fontsource/lora/files/lora-latin-400-normal.woff2";
+import lora600 from "@fontsource/lora/files/lora-latin-600-normal.woff2";
+
+import { ClientRouter } from "astro:transitions";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: string;
+}
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { 
+  title, 
+  description, 
+  image = "/og-image.png",
+  type = "website" 
+} = Astro.props;
+
+const formattedTitle = title.includes("Plainfield Luminary") 
+  ? title 
+  : `${title} | Plainfield Luminary Program`;
+
+const baseURL = import.meta.env.DEV 
+  ? Astro.url.origin
+  : 'https://plainfieldluminary.org';
+
+const ogImage = image 
+  ? new URL(image, baseURL).toString()
+  : new URL("/og-image.png", baseURL).toString();
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Font preloads -->
+<link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={inter600} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={lora400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={lora600} as="font" type="font/woff2" crossorigin />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Primary Meta Tags -->
+<title>{formattedTitle}</title>
+<meta name="title" content={formattedTitle} />
+<meta name="description" content={description} />
+
+<!-- Open Graph / Facebook / Discord -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={formattedTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={formattedTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<ClientRouter />
+
+<script>
+  import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
+  document.addEventListener("astro:before-swap", (e) =>
+    [
+      ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll(
+        'link[as="font"]',
+      ),
+    ].forEach((link) => link.remove()),
+  );
+</script>
+
+<script is:inline>
+  function init() {
+    preloadTheme();
+    onScroll();
+    animate();
+
+    const backToTop = document.getElementById("back-to-top");
+    backToTop?.addEventListener("click", (event) => scrollToTop(event));
+
+    const themeToggleButton = document.getElementById("theme-toggle-button");
+    const lightIcon = document.getElementById("theme-icon-light");
+    const darkIcon = document.getElementById("theme-icon-dark");
+
+    if (themeToggleButton) {
+      themeToggleButton.addEventListener("click", () => {
+        const isDarkMode = document.documentElement.classList.contains("dark");
+        const newTheme = isDarkMode ? "light" : "dark";
+
+        localStorage.setItem("theme", newTheme);
+        toggleTheme(newTheme === "dark");
+        updateThemeIcons(newTheme);
+      });
+
+      function updateThemeIcons(theme) {
+        if (theme === "dark") {
+          lightIcon.classList.remove("hidden");
+          darkIcon.classList.add("hidden");
+        } else {
+          darkIcon.classList.remove("hidden");
+          lightIcon.classList.add("hidden");
+        }
+      }
+
+      updateThemeIcons(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      );
+    }
+
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", (event) => {
+        if (localStorage.theme === "system") {
+          toggleTheme(event.matches);
+        }
+      });
+
+    document.addEventListener("scroll", onScroll);
+  }
+
+  function animate() {
+    const animateElements = document.querySelectorAll(".animate");
+
+    animateElements.forEach((element, index) => {
+      setTimeout(() => {
+        element.classList.add("show");
+      }, index * 150);
+    });
+  }
+
+  function onScroll() {
+    if (window.scrollY > 0) {
+      document.documentElement.classList.add("scrolled");
+    } else {
+      document.documentElement.classList.remove("scrolled");
+    }
+  }
+
+  function scrollToTop(event) {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
+  function toggleTheme(dark) {
+    const css = document.createElement("style");
+
+    css.appendChild(
+      document.createTextNode(
+        `* {
+             -webkit-transition: none !important;
+             -moz-transition: none !important;
+             -o-transition: none !important;
+             -ms-transition: none !important;
+             transition: none !important;
+          }
+        `,
+      ),
+    );
+
+    document.head.appendChild(css);
+
+    if (dark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+
+    window.getComputedStyle(css).opacity;
+    document.head.removeChild(css);
+  }
+
+  function preloadTheme() {
+    const userTheme = localStorage.theme;
+
+    if (userTheme === "light" || userTheme === "dark") {
+      toggleTheme(userTheme === "dark");
+    } else {
+      toggleTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => init());
+  document.addEventListener("astro:after-swap", () => init());
+  preloadTheme();
+
+  function setupBackToTopButton() {
+    const backToTopButton = document.getElementById("back-to-top");
+
+    if (!backToTopButton) return;
+
+    function toggleBackToTop() {
+      if (window.scrollY > 100) {
+        backToTopButton.style.opacity = "1";
+        backToTopButton.style.pointerEvents = "auto";
+      } else {
+        backToTopButton.style.opacity = "0";
+        setTimeout(() => {
+          if (window.scrollY === 0) {
+            backToTopButton.style.pointerEvents = "none";
+          }
+        }, 500);
+      }
+    }
+
+    window.addEventListener("scroll", toggleBackToTop);
+
+    backToTopButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+
+      setTimeout(() => {
+        window.dispatchEvent(new Event("scroll"));
+      }, 300);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", setupBackToTopButton);
+  document.addEventListener("astro:after-swap", setupBackToTopButton);
+
+  function loadParticles() {
+    if (!window.tsParticles) return;
+
+    const isDarkMode = document.documentElement.classList.contains("dark");
+
+    const particlesConfig = isDarkMode
+      ? {
+          background: { color: "transparent" },
+          fullScreen: { enable: true, zIndex: -2 },
+          particles: {
+            color: { value: ["#FF6B35", "#F7931E", "#FDC830"] },
+            number: { value: 80 },
+            opacity: {
+              value: 0.7,
+              random: true,
+              animation: {
+                enable: true,
+                speed: 0.5,
+                minimumValue: 0.3,
+              },
+            },
+            size: {
+              value: 3,
+              random: true,
+              animation: {
+                enable: true,
+                speed: 1,
+                minimumValue: 1,
+              },
+            },
+            move: {
+              enable: true,
+              speed: 0.3,
+              direction: "top",
+              straight: false,
+              outModes: { default: "out" },
+            },
+            shape: {
+              type: "circle",
+            },
+          },
+        }
+      : {
+          background: { color: "transparent" },
+          fullScreen: { enable: true, zIndex: -2 },
+          particles: {
+            color: { value: ["#FF6B35", "#F7931E", "#FDC830"] },
+            number: { value: 50 },
+            opacity: {
+              value: 0.4,
+              random: true,
+            },
+            size: { value: 4, random: true },
+            move: {
+              enable: true,
+              speed: 0.5,
+              direction: "top",
+              outModes: { default: "out" },
+            },
+          },
+        };
+
+    window.tsParticles.dom().forEach((instance) => instance.destroy());
+    window.tsParticles.load("tsparticles", particlesConfig);
+  }
+
+  document.addEventListener("DOMContentLoaded", loadParticles);
+  document.addEventListener("astro:after-swap", () => {
+    setTimeout(loadParticles, 1);
+  });
+
+  let lastTheme = document.documentElement.classList.contains("dark")
+    ? "dark"
+    : "light";
+
+  const observer = new MutationObserver(() => {
+    requestAnimationFrame(() => {
+      const currentTheme = document.documentElement.classList.contains("dark")
+        ? "dark"
+        : "light";
+      if (currentTheme !== lastTheme) {
+        lastTheme = currentTheme;
+        setTimeout(loadParticles, 1);
+      }
+    });
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+</script>

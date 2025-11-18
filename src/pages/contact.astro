@@ -1,0 +1,83 @@
+---
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Link from "@components/Link.astro";
+import { CONTACT, SOCIALS } from "@consts";
+---
+
+<PageLayout title={CONTACT.TITLE} description={CONTACT.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10 max-w-2xl mx-auto">
+      <div class="animate text-center">
+        <h1 class="text-4xl font-bold text-luminary-orange dark:text-luminary-gold mb-4">
+          Contact Us
+        </h1>
+        <p class="text-xl">
+          We'd love to hear from you!
+        </p>
+      </div>
+
+      <article class="space-y-8">
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Get in Touch</h2>
+          <p>
+            Whether you have questions about our programs, want to volunteer, or need assistance, we're here to help.
+          </p>
+        </section>
+
+        <section class="animate space-y-4 bg-luminary-cream dark:bg-luminary-orange/10 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold">Email</h3>
+          <p>
+            <Link href="mailto:info@plainfieldluminary.org" class="text-luminary-orange dark:text-luminary-gold">
+              info@plainfieldluminary.org
+            </Link>
+          </p>
+
+          <h3 class="text-xl font-semibold mt-6">Social Media</h3>
+          <div class="flex gap-4">
+            {SOCIALS.map((social) => (
+              <Link
+                href={social.HREF}
+                external
+                aria-label={social.NAME}
+                class="flex items-center gap-2"
+              >
+                <img
+                  src={social.ICON}
+                  alt={social.NAME}
+                  width="24"
+                  height="24"
+                  class="dark:invert"
+                />
+                <span>{social.NAME}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Mailing Address</h2>
+          <address class="not-italic">
+            Plainfield Luminary Program<br />
+            [Street Address]<br />
+            Plainfield, NJ [ZIP Code]
+          </address>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Volunteer</h2>
+          <p>
+            Interested in volunteering? We're always looking for community members to help with events, luminary distribution, and fundraising activities. Send us an email with your interests and availability.
+          </p>
+        </section>
+
+        <section class="animate space-y-4">
+          <h2 class="text-2xl font-semibold">Request Assistance</h2>
+          <p>
+            If you or someone you know in Plainfield is in need of assistance, please reach out to us. All requests are handled confidentially and with compassion.
+          </p>
+        </section>
+      </article>
+    </div>
+  </Container>
+</PageLayout>

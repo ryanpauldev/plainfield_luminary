@@ -1,0 +1,43 @@
+---
+import Container from "@components/Container.astro";
+import { SOCIALS, SITE } from "@consts";
+---
+
+<footer>
+  <Container>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <div class="flex flex-col items-center sm:items-start gap-1">
+        <p class="font-semibold">Plainfield Luminary Program</p>
+        <p class="opacity-75">501(c)3 Nonprofit Organization</p>
+        <p class="opacity-75">Lighting & Uniting Plainfield</p>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="flex gap-4">
+          {
+            SOCIALS.map((social) => (
+              <a
+                href={social.HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.NAME}
+                class="opacity-75 hover:opacity-100 transition-opacity"
+              >
+                <img
+                  src={social.ICON}
+                  alt={social.NAME}
+                  width="24"
+                  height="24"
+                  class="dark:invert"
+                />
+              </a>
+            ))
+          }
+        </div>
+        <p class="opacity-75">
+          © {new Date().getFullYear()} {SITE.NAME}
+        </p>
+      </div>
+    </div>
+  </Container>
+</footer>

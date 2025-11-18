@@ -1,0 +1,137 @@
+---
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header>
+  <Container>
+    <div class="flex items-center justify-between w-full">
+      <!-- Left: Logo/Name -->
+      <a
+        href="/"
+        class="flex items-center gap-2 text-lg font-semibold text-luminary-orange dark:text-luminary-gold transition-colors"
+        aria-label="Plainfield Luminary Program - Home"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="text-luminary-orange dark:text-luminary-gold"
+        >
+          <path d="M12 2v4" />
+          <path d="m6 6 3 3" />
+          <path d="M2 12h4" />
+          <path d="m6 18 3-3" />
+          <path d="M12 18v4" />
+          <path d="m15 15 3 3" />
+          <path d="M18 12h4" />
+          <path d="m15 9 3-3" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span class="hidden sm:inline">PLP</span>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav
+        aria-label="Main navigation"
+        class="flex gap-1 absolute left-1/2 transform -translate-x-1/2"
+      >
+        <Link
+          underline={false}
+          href="/about"
+          class={currentPath.startsWith("/about") ? "font-semibold" : ""}
+        >
+          About
+        </Link>
+        <span>/</span>
+        <Link
+          underline={false}
+          href="/events"
+          class={currentPath.startsWith("/events") ? "font-semibold" : ""}
+        >
+          Events
+        </Link>
+        <span>/</span>
+        <Link
+          underline={false}
+          href="/stories"
+          class={currentPath.startsWith("/stories") ? "font-semibold" : ""}
+        >
+          Stories
+        </Link>
+        <span>/</span>
+        <Link
+          underline={false}
+          href="/blog"
+          class={currentPath.startsWith("/blog") ? "font-semibold" : ""}
+        >
+          Blog
+        </Link>
+        <span>/</span>
+        <Link
+          underline={false}
+          href="/donate"
+          class={currentPath.startsWith("/donate")
+            ? "font-semibold text-luminary-orange dark:text-luminary-gold"
+            : "text-luminary-orange dark:text-luminary-gold"}
+        >
+          Donate
+        </Link>
+      </nav>
+
+      <!-- Right: Theme Toggle -->
+      <button
+        id="theme-toggle-button"
+        aria-label="Toggle dark mode"
+        title="Toggle light/dark theme"
+        class="group px-2 rounded-md transition-colors duration-300 flex items-center justify-center"
+      >
+        <!-- Light Mode Icon (Sun) -->
+        <svg
+          id="theme-icon-light"
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="fill-yellow-500 stroke-yellow-500 group-hover:fill-yellow-400 transition-colors hidden"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+
+        <!-- Dark Mode Icon (Moon) -->
+        <svg
+          id="theme-icon-dark"
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-width="1"
+          class="fill-slate-700 dark:fill-yellow-400 group-hover:fill-slate-600 dark:group-hover:fill-yellow-300 transition-colors"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </Container>
+</header>

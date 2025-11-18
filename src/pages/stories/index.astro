@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import { STORIES } from "@consts";
+
+const stories = (await getCollection("stories"))
+  .filter(story => !story.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<PageLayout title={STORIES.TITLE} description={STORIES.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate">
+        <h1 class="text-4xl font-bold text-luminary-orange dark:text-luminary-gold">
+          Impact Stories
+        </h1>
+        <p class="text-lg mt-2">
+          Real stories of how PLP has made a difference in our community.
+        </p>
+      </div>
+      {stories.length === 0 ? (
+        <p class="animate">No stories yet. Check back soon!</p>
+      ) : (
+        <ul class="animate flex flex-col gap-4">
+          {stories.map((story) => (
+            <li>
+              <ArrowCard entry={story}/>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </Container>
+</PageLayout>
